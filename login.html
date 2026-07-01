@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Web Dev Class</title>
+  <style>
+    :root {
+      --navy: #071A2D;
+      --deep-navy: #04111F;
+      --gold: #F5B841;
+      --white: #FFFFFF;
+      --soft-white: #F7F9FC;
+      --purple-accent: #7C3AED;
+      --blue-accent: #2563EB;
+      --ink: #162235;
+      --muted: #627087;
+      --line: rgba(7, 26, 45, 0.1);
+      --shadow: 0 22px 55px rgba(4, 17, 31, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--soft-white);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 30;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(4, 17, 31, 0.88);
+      backdrop-filter: blur(18px);
+    }
+
+    .navbar {
+      display: flex;
+      min-height: 74px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-weight: 850;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(245, 184, 65, 0.4);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(245, 184, 65, 0.95), rgba(124, 58, 237, 0.9)),
+        var(--gold);
+      color: var(--deep-navy);
+      box-shadow: 0 10px 28px rgba(245, 184, 65, 0.22);
+    }
+
+    .brand-logo svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      border-radius: 8px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 12px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--white);
+      outline: none;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .nav-toggle svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 126px 0 74px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(37, 99, 235, 0.34), transparent 26%),
+        radial-gradient(circle at 78% 12%, rgba(124, 58, 237, 0.3), transparent 28%),
+        linear-gradient(135deg, var(--deep-navy), var(--navy) 58%, #0B2545);
+      color: var(--white);
+    }
+
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -90px;
+      bottom: 110px;
+      background: rgba(245, 184, 65, 0.22);
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      left: -82px;
+      bottom: 24px;
+      background: rgba(124, 58, 237, 0.26);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(330px, 0.98fr);
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      width: fit-content;
+      border: 1px solid rgba(245, 184, 65, 0.36);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFE4A3;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      padding: 8px 13px;
+    }
+
+    .eyebrow svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: 0;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: clamp(17px, 2.2vw, 21px);
+      margin-bottom: 30px;
+    }
+
+    .hero-actions,
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 850;
+      line-height: 1;
+      padding: 0 20px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--deep-navy);
+      box-shadow: 0 18px 34px rgba(245, 184, 65, 0.28);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 44px rgba(245, 184, 65, 0.36);
+      outline: none;
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      border-color: rgba(245, 184, 65, 0.42);
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .hero-stats {
+      display: grid;
+      max-width: 650px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 25px;
+      line-height: 1;
+      margin-bottom: 7px;
+    }
+
+    .stat span {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .academy-preview {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.06)),
+        rgba(255, 255, 255, 0.08);
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.32);
+      padding: 18px;
+    }
+
+    .academy-preview::before {
+      position: absolute;
+      inset: -70px -40px auto auto;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.45), rgba(124, 58, 237, 0.34));
+      content: "";
+      filter: blur(8px);
+    }
+
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .window-dots span:nth-child(2) {
+      background: var(--blue-accent);
+    }
+
+    .window-dots span:nth-child(3) {
+      background: var(--purple-accent);
+    }
+
+    .live-pill {
+      border-radius: 999px;
+      background: rgba(245, 184, 65, 0.16);
+      color: #FFE7AF;
+      font-size: 12px;
+      font-weight: 850;
+      padding: 7px 10px;
+    }
+
+    .preview-body {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 16px;
+    }
+
+    .lesson-panel,
+    .code-panel,
+    .ai-panel {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      background: rgba(4, 17, 31, 0.58);
+      padding: 16px;
+    }
+
+    .lesson-panel h3,
+    .code-panel h3,
+    .ai-panel h3 {
+      color: var(--white);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .lesson-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lesson-list svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      flex: 0 0 auto;
+    }
+
+    .code-panel {
+      min-height: 220px;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.76);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .line-number {
+      color: rgba(255, 255, 255, 0.34);
+      text-align: right;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .blue {
+      color: #78A8FF;
+    }
+
+    .purple {
+      color: #C5A9FF;
+    }
+
+    .ai-panel {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(124, 58, 237, 0.17)),
+        rgba(4, 17, 31, 0.58);
+    }
+
+    .ai-orb {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--purple-accent));
+      color: var(--deep-navy);
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.28);
+    }
+
+    .ai-orb svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .ai-panel p {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 13px;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-heading {
+      max-width: 690px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: rgba(245, 184, 65, 0.16);
+      color: #9B6A0F;
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 12px;
+      padding: 7px 12px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: 0;
+      margin-bottom: 14px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .three-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .four-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 15px 40px rgba(7, 26, 45, 0.08);
+      padding: 24px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 184, 65, 0.44);
+      box-shadow: var(--shadow);
+      transform: translateY(-5px);
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.22), rgba(37, 99, 235, 0.1));
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .icon-box svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 20px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .learn-section {
+      background:
+        radial-gradient(circle at 8% 28%, rgba(37, 99, 235, 0.08), transparent 26%),
+        radial-gradient(circle at 92% 30%, rgba(124, 58, 237, 0.08), transparent 28%),
+        var(--white);
+    }
+
+    .learn-card {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .learn-card .icon-box {
+      flex: 0 0 auto;
+      margin-bottom: 0;
+    }
+
+    .schedule {
+      background: var(--deep-navy);
+      color: var(--white);
+    }
+
+    .schedule .section-heading h2,
+    .schedule .card h3 {
+      color: var(--white);
+    }
+
+    .schedule .section-heading p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .schedule-card {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.07);
+      box-shadow: none;
+    }
+
+    .schedule-card p {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .schedule-day {
+      display: inline-flex;
+      border-radius: 999px;
+      background: rgba(245, 184, 65, 0.16);
+      color: #FFE3A2;
+      font-size: 13px;
+      font-weight: 850;
+      margin-bottom: 14px;
+      padding: 7px 11px;
+    }
+
+    .schedule-time {
+      display: block;
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .benefits-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .benefits-panel {
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(7, 26, 45, 0.95), rgba(4, 17, 31, 0.96)),
+        var(--navy);
+      color: var(--white);
+      min-height: 420px;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefits-panel::before {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -80px;
+      top: -70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.36), rgba(124, 58, 237, 0.22));
+      content: "";
+      filter: blur(4px);
+    }
+
+    .benefits-panel h2 {
+      position: relative;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .benefits-panel p {
+      position: relative;
+      color: rgba(255, 255, 255, 0.73);
+      font-size: 17px;
+      max-width: 460px;
+    }
+
+    .benefits-meter {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .meter-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .meter-track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--gold), var(--blue-accent), var(--purple-accent));
+    }
+
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .instructor {
+      background: var(--white);
+    }
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 34px;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at top left, rgba(245, 184, 65, 0.16), transparent 25%),
+        var(--soft-white);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .profile-visual {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(7, 26, 45, 0.94), rgba(4, 17, 31, 0.98)),
+        var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .profile-visual::before {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.38), rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.28));
+      content: "";
+      filter: blur(6px);
+    }
+
+    .profile-avatar {
+      position: relative;
+      width: 172px;
+      height: 172px;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(245, 184, 65, 0.54);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold);
+    }
+
+    .profile-avatar svg {
+      width: 86px;
+      height: 86px;
+    }
+
+    .profile-content h2 {
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .profile-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      border: 1px solid rgba(245, 184, 65, 0.32);
+      border-radius: 999px;
+      background: rgba(245, 184, 65, 0.13);
+      color: #7A540E;
+      font-size: 13px;
+      font-weight: 850;
+      padding: 8px 11px;
+    }
+
+    .testimonials {
+      background:
+        linear-gradient(180deg, var(--soft-white), #EEF3FA);
+    }
+
+    .quote-card {
+      display: flex;
+      min-height: 250px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-mark {
+      color: var(--gold);
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .student-avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-accent), var(--purple-accent));
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .student strong {
+      display: block;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .student span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .attendees {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(245, 184, 65, 0.13), transparent 25%),
+        radial-gradient(circle at 90% 18%, rgba(37, 99, 235, 0.08), transparent 24%),
+        var(--white);
+    }
+
+    .attendees-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .tutor-panel,
+    .students-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 15px 40px rgba(7, 26, 45, 0.08);
+      padding: 24px;
+    }
+
+    .tutor-panel {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(7, 26, 45, 0.96), rgba(4, 17, 31, 0.97)),
+        var(--navy);
+      color: var(--white);
+    }
+
+    .tutor-panel::before {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -58px;
+      top: -58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 184, 65, 0.42), rgba(124, 58, 237, 0.25));
+      content: "";
+      filter: blur(5px);
+    }
+
+    .person-avatar {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--purple-accent));
+      color: var(--deep-navy);
+      font-size: 20px;
+      font-weight: 950;
+      margin-bottom: 18px;
+    }
+
+    .role-badge {
+      position: relative;
+      display: inline-flex;
+      border-radius: 999px;
+      background: rgba(245, 184, 65, 0.16);
+      color: #FFE3A2;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      padding: 7px 10px;
+      text-transform: uppercase;
+    }
+
+    .tutor-panel h3 {
+      position: relative;
+      color: var(--white);
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .tutor-panel p {
+      position: relative;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 15px;
+    }
+
+    .students-panel h3 {
+      color: var(--navy);
+      font-size: 22px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .students-panel > p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .student-chip {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(7, 26, 45, 0.08);
+      border-radius: 8px;
+      background: var(--soft-white);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 11px 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .student-chip:hover {
+      border-color: rgba(245, 184, 65, 0.5);
+      background: #FFF9EB;
+      transform: translateY(-2px);
+    }
+
+    .student-initial {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(245, 184, 65, 0.22);
+      color: #7A540E;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .student-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .faq {
+      background: var(--white);
+    }
+
+    .faq-list {
+      display: grid;
+      max-width: 860px;
+      gap: 14px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 10px 30px rgba(7, 26, 45, 0.06);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 0;
+      background: transparent;
+      color: var(--navy);
+      cursor: pointer;
+      font-weight: 850;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .faq-question svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-question svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+
+    .faq-item.is-open .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer p {
+      color: var(--muted);
+      padding: 0 20px 20px;
+    }
+
+    .final-cta {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.24), transparent 25%),
+        radial-gradient(circle at 88% 22%, rgba(124, 58, 237, 0.24), transparent 24%),
+        linear-gradient(135deg, var(--deep-navy), var(--navy));
+      color: var(--white);
+      text-align: center;
+    }
+
+    .final-cta .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cta h2 {
+      max-width: 760px;
+      color: var(--white);
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.06;
+      margin: 0 auto 18px;
+    }
+
+    .final-cta p {
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 18px;
+      margin: 0 auto 28px;
+    }
+
+    .final-cta .cta-actions {
+      justify-content: center;
+    }
+
+    .site-footer {
+      background: var(--deep-navy);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.68);
+      padding: 28px 0;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .footer-row a {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .benefits-layout,
+      .profile-card,
+      .attendees-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-visual {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .three-grid,
+      .four-grid,
+      .benefit-list,
+      .students-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .profile-card {
+        padding: 22px;
+      }
+
+      .profile-visual {
+        min-height: 280px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .nav-toggle {
+        display: grid;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 12px;
+        right: 12px;
+        display: grid;
+        gap: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        background: rgba(4, 17, 31, 0.98);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.26);
+        opacity: 0;
+        padding: 10px;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .nav-links.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 13px 12px;
+      }
+
+      .hero {
+        padding: 112px 0 58px;
+      }
+
+      .hero-grid {
+        gap: 34px;
+      }
+
+      .hero-stats,
+      .three-grid,
+      .four-grid,
+      .benefit-list,
+      .students-grid,
+      .preview-body {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-panel {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+        text-align: left;
+      }
+
+      .hero-actions,
+      .cta-actions {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stat,
+      .card,
+      .benefits-panel {
+        padding: 20px;
+      }
+
+      .footer-row {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .brand span {
+        max-width: 178px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .academy-preview {
+        padding: 14px;
+      }
+
+      .code-line {
+        grid-template-columns: 22px 1fr;
+        font-size: 12px;
+      }
+
+      .profile-card {
+        padding: 16px;
+      }
+
+      .profile-avatar {
+        width: 138px;
+        height: 138px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="AI Web Dev Class home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>AI Web Dev Class</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#why">Why Join</a></li>
+        <li><a href="#curriculum">Curriculum</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#attendees">Attendees</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <p class="eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v4M12 17v4M4.2 6.2l2.8 2.8M17 15l2.8 2.8M3 12h4M17 12h4M4.2 17.8L7 15M17 9l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            Beginner friendly AI-powered training
+          </p>
+          <h1>Master Web Development <span>with AI</span></h1>
+          <p class="hero-copy">Learn HTML, CSS, JavaScript, responsive design, and AI-powered development tools from beginner to project level.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#final-cta">
+              Join the Class
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#curriculum">
+              View Curriculum
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Class highlights">
+            <div class="stat">
+              <strong>8</strong>
+              <span>project weeks</span>
+            </div>
+            <div class="stat">
+              <strong>5+</strong>
+              <span>portfolio builds</span>
+            </div>
+            <div class="stat">
+              <strong>AI</strong>
+              <span>workflow focused</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="AI web development class preview">
+          <div class="academy-preview">
+            <div class="preview-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="live-pill">Live cohort dashboard</span>
+            </div>
+            <div class="preview-body">
+              <div class="lesson-panel">
+                <h3>Today's Lesson</h3>
+                <ul class="lesson-list">
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    Responsive layouts
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    JavaScript logic
+                  </li>
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    AI code review
+                  </li>
+                </ul>
+              </div>
+
+              <div class="code-panel">
+                <h3>Project Builder</h3>
+                <div class="code-line"><span class="line-number">1</span><span><span class="purple">const</span> student = <span class="gold">"ready"</span>;</span></div>
+                <div class="code-line"><span class="line-number">2</span><span><span class="blue">build</span>({ responsive: <span class="gold">true</span> });</span></div>
+                <div class="code-line"><span class="line-number">3</span><span><span class="blue">ship</span>(portfolioProject);</span></div>
+                <div class="code-line"><span class="line-number">4</span><span><span class="purple">await</span> ai.review(code);</span></div>
+                <div class="code-line"><span class="line-number">5</span><span>deploy(<span class="gold">"confidence"</span>);</span></div>
+              </div>
+
+              <div class="ai-panel">
+                <div class="ai-orb" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3l1.5 5.2L19 10l-5.5 1.8L12 17l-1.5-5.2L5 10l5.5-1.8L12 3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div>
+                  <h3>AI Mentor Assist</h3>
+                  <p>Practice prompts, debug faster, and learn how professional developers use AI responsibly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Why join this class</span>
+          <h2>Build real websites while learning the tools shaping modern development.</h2>
+          <p>Designed for beginners, ambitious students, and professionals who want practical skills they can use immediately.</p>
+        </div>
+
+        <div class="grid three-grid">
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-1.5zM8 7h7M8 11h8M8 15h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>Beginner to project level</h3>
+            <p>Start from the basics and grow into building polished pages, interactive interfaces, and deployable projects.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M5 16h14M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </div>
+            <h3>Hands-on practice</h3>
+            <p>Every concept is taught through guided builds, class challenges, corrections, and portfolio-ready assignments.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3zM18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8L18 16z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>AI workflow training</h3>
+            <p>Learn how to prompt, review, debug, and improve code with AI tools while still understanding what your code does.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn-section" id="curriculum">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">What you will learn</span>
+          <h2>A complete foundation for modern web development.</h2>
+          <p>The curriculum blends core coding skills, design thinking, responsive layouts, JavaScript behavior, and AI-assisted productivity.</p>
+        </div>
+
+        <div class="grid four-grid">
+          <article class="card learn-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <div>
+              <h3>HTML structure</h3>
+              <p>Semantic pages, forms, accessibility, links, images, and clean document structure.</p>
+            </div>
+          </article>
+
+          <article class="card learn-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v10l-8 4-8-4V7l8-4zM4 7l8 4 8-4M12 11v10" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+            </div>
+            <div>
+              <h3>CSS design</h3>
+              <p>Color systems, spacing, typography, layout grids, animations, and polished responsive styling.</p>
+            </div>
+          </article>
+
+          <article class="card learn-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 8h10M7 12h7M7 16h10M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </div>
+            <div>
+              <h3>JavaScript basics</h3>
+              <p>Variables, functions, events, DOM updates, validation, and interactive website features.</p>
+            </div>
+          </article>
+
+          <article class="card learn-card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            </div>
+            <div>
+              <h3>AI dev tools</h3>
+              <p>Use AI for planning, debugging, code explanation, refactoring, and faster project delivery.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="schedule" id="schedule">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Class schedule</span>
+          <h2>Structured lessons with enough room to practice.</h2>
+          <p>Choose a learning rhythm that supports school, work, and real project time.</p>
+        </div>
+
+        <div class="grid three-grid">
+          <article class="card schedule-card reveal">
+            <span class="schedule-day">Weekday Track</span>
+            <strong class="schedule-time">Mon, Wed, Fri</strong>
+            <h3>Evening live sessions</h3>
+            <p>Focused lessons, live coding, Q&A, and short assignments after each class.</p>
+          </article>
+
+          <article class="card schedule-card reveal">
+            <span class="schedule-day">Weekend Track</span>
+            <strong class="schedule-time">Saturday</strong>
+            <h3>Long project studio</h3>
+            <p>Build bigger projects, get feedback, and polish your portfolio with guided support.</p>
+          </article>
+
+          <article class="card schedule-card reveal">
+            <span class="schedule-day">Mentor Support</span>
+            <strong class="schedule-time">Weekly</strong>
+            <h3>Review and correction</h3>
+            <p>Submit work, receive practical corrections, and improve your code with clear direction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits" id="benefits">
+      <div class="container benefits-layout">
+        <div class="benefits-panel reveal">
+          <h2>Student benefits that continue after each lesson.</h2>
+          <p>You will leave with stronger confidence, visible work, better habits, and a modern AI-assisted workflow.</p>
+          <div class="benefits-meter" aria-label="Class benefit focus">
+            <div class="meter-row">
+              <div class="meter-label"><span>Practical coding</span><span>95%</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width: 95%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Design confidence</span><span>88%</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width: 88%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>AI productivity</span><span>92%</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width: 92%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="benefit-list">
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4zM8 21h8M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>Portfolio projects</h3>
+            <p>Graduate with projects that show your skills clearly.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM21 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>Community support</h3>
+            <p>Learn alongside classmates and stay accountable.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 15l3-3m0 0l-3-3m3 3H5M19 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>Career direction</h3>
+            <p>Understand what to learn next and how to keep improving.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </div>
+            <h3>Certificate ready</h3>
+            <p>Complete class milestones and receive proof of learning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="instructor" id="instructor">
+      <div class="container">
+        <article class="profile-card reveal">
+          <div class="profile-visual" aria-hidden="true">
+            <div class="profile-avatar">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M20 21a8 8 0 1 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M18.5 5.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="profile-content">
+            <span class="section-kicker">Instructor profile</span>
+            <h2>Learn from a practical web developer and AI workflow coach.</h2>
+            <p>The class is taught with a clear, project-first method: explain the concept, build it live, let students practice, then improve the work with feedback and AI-assisted review.</p>
+            <p>Students learn the why behind the code, not just what to type, so they can keep building after the class ends.</p>
+            <div class="profile-tags" aria-label="Instructor specialties">
+              <span class="tag">HTML & CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Responsive UI</span>
+              <span class="tag">AI-assisted development</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="testimonials" id="highlights">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Class highlights</span>
+          <h2>Students learn by doing, presenting, and improving.</h2>
+          <p>Each cohort focuses on practical outcomes: confidence, good design habits, cleaner code, and real projects.</p>
+        </div>
+
+        <div class="grid three-grid">
+          <article class="card quote-card reveal">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <p>I started with zero confidence. By the end, I could build a responsive landing page and explain my code.</p>
+            </div>
+            <div class="student">
+              <span class="student-avatar">A</span>
+              <div>
+                <strong>Amaka</strong>
+                <span>Beginner student</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card quote-card reveal">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <p>The AI lessons helped me debug faster, but the best part was learning how to think through problems.</p>
+            </div>
+            <div class="student">
+              <span class="student-avatar">D</span>
+              <div>
+                <strong>Daniel</strong>
+                <span>Project track learner</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card quote-card reveal">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <p>The class feels premium and practical. Every session gave me something I could immediately build with.</p>
+            </div>
+            <div class="student">
+              <span class="student-avatar">S</span>
+              <div>
+                <strong>Sophia</strong>
+                <span>Design-focused learner</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="attendees" id="attendees">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">Class attendees</span>
+          <h2>Meet the tutor and students who attended the class.</h2>
+          <p>A focused learning group built around practical web development, AI tools, and project confidence.</p>
+        </div>
+
+        <div class="attendees-layout">
+          <aside class="tutor-panel reveal" aria-label="Class tutor">
+            <div class="person-avatar" aria-hidden="true">PD</div>
+            <span class="role-badge">Tutor</span>
+            <h3>Peace DFG</h3>
+            <p>Guided the class through HTML, CSS, JavaScript, responsive design, and AI-assisted development workflows.</p>
+          </aside>
+
+          <div class="students-panel reveal">
+            <h3>Students</h3>
+            <p>Names of students who attended the AI Web Dev Class.</p>
+
+            <div class="students-grid" aria-label="Students who attended the class">
+              <div class="student-chip"><span class="student-initial">AR</span><span class="student-name">Adepeju Racheal</span></div>
+              <div class="student-chip"><span class="student-initial">AS</span><span class="student-name">Ahmed Sa'Adat</span></div>
+              <div class="student-chip"><span class="student-initial">AC</span><span class="student-name">Alieze Chukwuebuka Ph...</span></div>
+              <div class="student-chip"><span class="student-initial">AO</span><span class="student-name">Amaka Oramobi</span></div>
+              <div class="student-chip"><span class="student-initial">CC</span><span class="student-name">Chukwuelokalum Chika</span></div>
+              <div class="student-chip"><span class="student-initial">DO</span><span class="student-name">David Okolo</span></div>
+              <div class="student-chip"><span class="student-initial">E</span><span class="student-name">Emerald</span></div>
+              <div class="student-chip"><span class="student-initial">GO</span><span class="student-name">Gabriel Osuide</span></div>
+              <div class="student-chip"><span class="student-initial">KF</span><span class="student-name">Kudirat Folorunsho</span></div>
+              <div class="student-chip"><span class="student-initial">MO</span><span class="student-name">MahPam Oil</span></div>
+              <div class="student-chip"><span class="student-initial">MB</span><span class="student-name">Maleek Badmus</span></div>
+              <div class="student-chip"><span class="student-initial">MB</span><span class="student-name">Muzie Bee</span></div>
+              <div class="student-chip"><span class="student-initial">OO</span><span class="student-name">Obakote Oluwasegun</span></div>
+              <div class="student-chip"><span class="student-initial">OO</span><span class="student-name">Oyin Okpalo</span></div>
+              <div class="student-chip"><span class="student-initial">SM</span><span class="student-name">Senjirin Marvelous</span></div>
+              <div class="student-chip"><span class="student-initial">SD</span><span class="student-name">Solomon Daudu</span></div>
+              <div class="student-chip"><span class="student-initial">W</span><span class="student-name">Waheed</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">FAQ</span>
+          <h2>Questions students and parents often ask.</h2>
+          <p>Clear expectations make the learning journey smoother from the first class.</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item reveal">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Do I need coding experience before joining?
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>No. The class starts from beginner-friendly foundations and gradually moves into projects, responsive design, and JavaScript interactions.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-question" type="button" aria-expanded="false">
+              What device do I need?
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>A laptop is recommended for the best learning experience. You will also need internet access and a modern browser.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-question" type="button" aria-expanded="false">
+              Will I build real projects?
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Yes. You will build multiple projects, including landing pages, responsive interfaces, forms, and JavaScript-powered features.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="faq-item reveal">
+            <button class="faq-question" type="button" aria-expanded="false">
+              How is AI used in the class?
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>AI is used as a learning assistant for explaining concepts, debugging, reviewing code, generating ideas, and improving projects responsibly.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="final-cta">
+      <div class="container reveal">
+        <span class="section-kicker">Ready to begin?</span>
+        <h2>Join the AI Web Dev Class and start building premium web projects.</h2>
+        <p>Move from curiosity to confidence with structured lessons, practical projects, and modern AI-powered development habits.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#schedule">
+            Join the Class
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+          <a class="btn btn-secondary" href="#curriculum">
+            View Curriculum
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>&copy; 2026 AI Web Dev Class. Practical web development training for the AI era.</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    const faqButtons = document.querySelectorAll(".faq-question");
+    const revealItems = document.querySelectorAll(".reveal");
+
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+
+    faqButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const isOpen = item.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
